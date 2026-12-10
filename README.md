@@ -107,9 +107,17 @@ The board can be powered in several ways:
 
 - **USB-C**
 - **5 V input** (used for programming and powering the board)
-- **Terminal block** (5–24 V for external loads)
+- **Terminal block** (5–12 V for external loads, see the warning below)
 
 The ESP32 operates with **3.3 V logic levels**.
+
+## Power supply warning (versions v1.1–v1.3)
+
+- **5 V:** the board can be powered from USB-C, from the PWR terminal block, or from both at once, without restrictions.
+- **Up to 12 V (PWR terminal block):** the board works, but do not connect it to a computer via USB-C at the same time. Disconnect the terminal block supply before programming. The supply must not exceed 12 V – problems start at around 13 V, and LED strip power supplies are often set higher.
+- **Above 12 V (e.g. 24 V):** do not use. The board can be destroyed and the voltage from the terminal block can get into USB-C and the connected computer.
+- **Outputs CH0–CH2** switch the board supply voltage (from USB-C or the PWR terminal block), so the load must be rated for the same voltage (5 V or 12 V).
+
 
 ---
 
@@ -135,7 +143,7 @@ The board will enter **bootloader mode**, allowing firmware to be uploaded.
 | Flash | 4 MB |
 | Logic voltage | 3.3 V |
 | Input voltage (USB-C) | 5 V |
-| External load voltage | 5–24 V |
+| External load voltage | 5–12 V (see power supply warning) |
 | Power consumption | ~72 mA |
 | Wireless communication | WiFi + BLE |
 | Dimensions | 51.5 × 23 × 12 mm |

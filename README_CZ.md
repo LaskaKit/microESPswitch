@@ -102,9 +102,17 @@ Typická SPI zařízení:
 Desku lze napájet několika způsoby.
 - USB-C
 - 5 V vstup (používá se pro programování i napájení desky)
-- Svorkovnice (5–24 V pro externí zátěž)
+- Svorkovnice (5–12 V pro externí zátěž, viz upozornění níže)
 
 ESP32 pracuje s logickými úrovněmi 3.3 V.
+
+## Upozornění k napájení (verze v1.1–v1.3)
+
+- **5 V:** desku můžeš napájet z USB-C, ze svorek PWR nebo z obou najednou, bez omezení.
+- **Do 12 V (svorky PWR):** deska funguje, ale nepřipojuj ji současně přes USB-C k počítači. Před programováním napájení ze svorek odpoj. Zdroj musí dávat nejvýš 12 V – problém začíná kolem 13 V a zdroje pro LED pásky bývají často nastavené výš.
+- **Nad 12 V (např. 24 V):** nepoužívej. Hrozí zničení desky a průnik napětí do USB-C i do připojeného počítače.
+- **Výstupy CH0–CH2** spínají napájecí napětí desky (z USB-C nebo ze svorek PWR), zátěž proto musí být na stejné napětí (5 V nebo 12 V).
+
 
 # Programování desky
 
@@ -122,7 +130,7 @@ Postup pro nahrání firmware:
 - Flash	4 MB
 - Logické napětí	3.3 V
 - Vstupní napětí (USB-C)	5 V
-- Napětí pro externí zátěž	5–24 V
+- Napětí pro externí zátěž	5–12 V (viz upozornění k napájení)
 - Spotřeba	~72 mA
 - Bezdrátová komunikace	WiFi + BLE
 - Rozměry	51.5 × 23 × 12 mm
